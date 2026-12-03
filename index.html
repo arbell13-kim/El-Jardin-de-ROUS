@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Rous</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff5a8a">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;overflow:hidden;height:100vh;background:linear-gradient(#aee9ff 0%, #dff7ff 48%, #b8e986 48%, #8fd66a 100%)}
+h1{position:absolute;top:12px;width:100%;text-align:center;color:#ff5a8a;font-size:23px;z-index:10;text-shadow:1px 1px white;text-transform:uppercase}
+.sub{position:absolute;top:42px;width:100%;text-align:center;color:#555;font-size:13px;z-index:10;text-transform:uppercase;font-weight:bold}
+/* TODAS las nubes chiquitas y bonitas */
+.nube{position:absolute;z-index:5;background:none;box-shadow:none;white-space:nowrap;font-size:32px}
+/* NUBES NUEVAS ROSA - arriba a los lados del letrero */
+.n-rosa-izq{top:55px;left:14%;font-size:34px}
+.n-rosa-der{top:55px;right:14%;font-size:34px}
+/* Lado izquierdo */
+.n-izq1{top:60px;left:1%;font-size:36px}
+.n-izq2{top:100px;left:6%;font-size:30px}
+.n-izq3{top:145px;left:0%;font-size:34px}
+.n-izq4{top:185px;left:7%;font-size:28px}
+/* Lado derecho */
+.n-der1{top:60px;right:1%;font-size:36px}
+.n-der2{top:100px;right:6%;font-size:30px}
+.n-der3{top:145px;right:0%;font-size:34px}
+.n-der4{top:185px;right:7%;font-size:28px}
+/* Centro - chiquitas */
+.n-c-izq1{top:82px;left:19%;font-size:34px}
+.n-c-izq2{top:82px;left:26%;font-size:34px}
+.n-c-izq3{top:82px;left:33%;font-size:34px}
+.n-c-der1{top:82px;right:19%;font-size:34px}
+.n-c-der2{top:82px;right:26%;font-size:34px}
+.n-c-der3{top:82px;right:33%;font-size:34px}
+/* Pajaro con sobre en el pico */
+.pajaro-wrap{position:absolute;top:82px;left:50%;transform:translateX(-50%);z-index:20;text-align:center;cursor:pointer;transition:all 1s}
+.pajaro{font-size:55px;display:block}
+.sobre-pico{font-size:26px;position:absolute;top:38px;left:32px}
+.montana{position:absolute;bottom:20%;width:68%;height:260px;border-radius:50%;z-index:1}
+.m1{left:-14%;background:#7bc96f}
+.m2{right:-14%;background:#6dbd63}
+.tulip-m{position:absolute;font-size:22px;z-index:2}
+.flor-abajo{position:absolute;font-size:30px;z-index:5}
+.snoopy{position:absolute;top:80px;left:50%;transform:translateX(-50%);font-size:85px;z-index:30;opacity:0;transition:all 1.2s ease-in}
+.snoopy.caer{opacity:1;top:52%;transform:translateX(-50%) rotate(10deg)}
+.carta{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) scale(0);width:295px;background:white;border-radius:15px;padding:18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3);z-index:40;transition:transform .6s;max-height:75vh;overflow:auto}
+.carta.mostrar{transform:translate(-50%,-50%) scale(1)}
+.carta h2{color:#ff5a8a;font-size:22px;margin:8px 0}
+.carta p{font-size:14px;line-height:1.6;color:#444}
+.corazones{font-size:22px}
+button{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);background:#ff5a8a;color:white;border:none;padding:15px 32px;border-radius:25px;font-size:18px;font-weight:bold;z-index:50;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<h1>PARA MI HERMOSA ROUS</h1>
+<p class="sub">TOCA AQUÍ PARA ABRIR TU SORPRESA 👇</p>
+
+<!-- NUBES NUEVAS DONDE MARCASTE DE ROSA -->
+<div class="nube n-rosa-izq">☁️</div>
+<div class="nube n-rosa-der">☁️</div>
+
+<!-- NUBES LADO IZQUIERDO -->
+<div class="nube n-izq1">☁️</div>
+<div class="nube n-izq2">☁️</div>
+<div class="nube n-izq3">☁️</div>
+<div class="nube n-izq4">☁️</div>
+<!-- NUBES LADO DERECHO -->
+<div class="nube n-der1">☁️</div>
+<div class="nube n-der2">☁️</div>
+<div class="nube n-der3">☁️</div>
+<div class="nube n-der4">☁️</div>
+<!-- NUBES CENTRO -->
+<div class="nube n-c-izq1">☁️</div>
+<div class="nube n-c-izq2">☁️</div>
+<div class="nube n-c-izq3">☁️</div>
+<div class="nube n-c-der1">☁️</div>
+<div class="nube n-c-der2">☁️</div>
+<div class="nube n-c-der3">☁️</div>
+
+<div class="pajaro-wrap" id="pajaroWrap" onclick="abrir()">
+  <span class="pajaro">🐦</span>
+  <span class="sobre-pico">💌</span>
+</div>
+
+<div class="montana m1"></div>
+<div class="montana m2"></div>
+
+<!-- MONTAÑAS - TULIPANES SEPARADOS -->
+<span class="tulip-m" style="left:1%;bottom:38%">🌷</span><span class="tulip-m" style="left:6%;bottom:46%">🌷</span><span class="tulip-m" style="left:11%;bottom:36%">🌷</span><span class="tulip-m" style="left:16%;bottom:50%">🌷</span><span class="tulip-m" style="left:21%;bottom:39%">🌷</span><span class="tulip-m" style="left:26%;bottom:47%">🌷</span><span class="tulip-m" style="left:31%;bottom:37%">🌷</span><span class="tulip-m" style="left:36%;bottom:50%">🌷</span><span class="tulip-m" style="left:41%;bottom:38%">🌷</span><span class="tulip-m" style="left:46%;bottom:46%">🌷</span>
+<span class="tulip-m" style="left:51%;bottom:37%">🌷</span><span class="tulip-m" style="left:56%;bottom:49%">🌷</span><span class="tulip-m" style="left:61%;bottom:39%">🌷</span><span class="tulip-m" style="left:66%;bottom:47%">🌷</span><span class="tulip-m" style="left:71%;bottom:38%">🌷</span><span class="tulip-m" style="left:76%;bottom:50%">🌷</span><span class="tulip-m" style="left:81%;bottom:39%">🌷</span><span class="tulip-m" style="left:86%;bottom:47%">🌷</span><span class="tulip-m" style="left:91%;bottom:38%">🌷</span><span class="tulip-m" style="left:96%;bottom:48%">🌷</span>
+<span class="tulip-m" style="left:3%;bottom:55%">🌷</span><span class="tulip-m" style="left:8%;bottom:58%">🌷</span><span class="tulip-m" style="left:13%;bottom:54%">🌷</span><span class="tulip-m" style="left:18%;bottom:58%">🌷</span><span class="tulip-m" style="left:23%;bottom:55%">🌷</span><span class="tulip-m" style="left:28%;bottom:59%">🌷</span><span class="tulip-m" style="left:33%;bottom:54%">🌷</span><span class="tulip-m" style="left:38%;bottom:58%">🌷</span><span class="tulip-m" style="left:43%;bottom:55%">🌷</span><span class="tulip-m" style="left:48%;bottom:59%">🌷</span>
+<span class="tulip-m" style="left:53%;bottom:54%">🌷</span><span class="tulip-m" style="left:58%;bottom:58%">🌷</span><span class="tulip-m" style="left:63%;bottom:55%">🌷</span><span class="tulip-m" style="left:68%;bottom:59%">🌷</span><span class="tulip-m" style="left:73%;bottom:54%">🌷</span><span class="tulip-m" style="left:78%;bottom:58%">🌷</span><span class="tulip-m" style="left:83%;bottom:55%">🌷</span><span class="tulip-m" style="left:88%;bottom:59%">🌷</span><span class="tulip-m" style="left:93%;bottom:54%">🌷</span><span class="tulip-m" style="left:98%;bottom:58%">🌷</span>
+
+<!-- FLORES DE ABAJO -->
+<span class="flor-abajo" style="left:1%;bottom:20%">🌷</span><span class="flor-abajo" style="left:6%;bottom:13%">🌷</span><span class="flor-abajo" style="left:11%;bottom:19%">🌷</span><span class="flor-abajo" style="left:16%;bottom:12%">🌷</span><span class="flor-abajo" style="left:21%;bottom:20%">🌷</span><span class="flor-abajo" style="left:26%;bottom:13%">🌷</span><span class="flor-abajo" style="left:31%;bottom:19%">🌷</span><span class="flor-abajo" style="left:36%;bottom:12%">🌷</span><span class="flor-abajo" style="left:41%;bottom:20%">🌷</span><span class="flor-abajo" style="left:46%;bottom:13%">🌷</span>
+<span class="flor-abajo" style="left:51%;bottom:20%">🌷</span><span class="flor-abajo" style="left:56%;bottom:13%">🌷</span><span class="flor-abajo" style="left:61%;bottom:19%">🌷</span><span class="flor-abajo" style="left:66%;bottom:12%">🌷</span><span class="flor-abajo" style="left:71%;bottom:20%">🌷</span><span class="flor-abajo" style="left:76%;bottom:13%">🌷</span><span class="flor-abajo" style="left:81%;bottom:19%">🌷</span><span class="flor-abajo" style="left:86%;bottom:12%">🌷</span><span class="flor-abajo" style="left:91%;bottom:20%">🌷</span><span class="flor-abajo" style="left:96%;bottom:13%">🌷</span>
+<span class="flor-abajo" style="left:3%;bottom:6%">🌷</span><span class="flor-abajo" style="left:8%;bottom:2%">🌷</span><span class="flor-abajo" style="left:13%;bottom:7%">🌷</span><span class="flor-abajo" style="left:18%;bottom:2%">🌷</span><span class="flor-abajo" style="left:23%;bottom:7%">🌷</span><span class="flor-abajo" style="left:28%;bottom:2%">🌷</span><span class="flor-abajo" style="left:33%;bottom:7%">🌷</span><span class="flor-abajo" style="left:38%;bottom:2%">🌷</span><span class="flor-abajo" style="left:43%;bottom:7%">🌷</span><span class="flor-abajo" style="left:48%;bottom:2%">🌷</span>
+<span class="flor-abajo" style="left:53%;bottom:7%">🌷</span><span class="flor-abajo" style="left:58%;bottom:2%">🌷</span><span class="flor-abajo" style="left:63%;bottom:7%">🌷</span><span class="flor-abajo" style="left:68%;bottom:2%">🌷</span><span class="flor-abajo" style="left:73%;bottom:7%">🌷</span><span class="flor-abajo" style="left:78%;bottom:2%">🌷</span><span class="flor-abajo" style="left:83%;bottom:7%">🌷</span><span class="flor-abajo" style="left:88%;bottom:2%">🌷</span><span class="flor-abajo" style="left:93%;bottom:7%">🌷</span><span class="flor-abajo" style="left:98%;bottom:2%">🌷</span>
+
+<div class="snoopy" id="snoopy">🐶💌</div>
+
+<div class="carta" id="cartaGrande">
+  <div style="font-size:50px">🐶🎂🌷</div>
+  <h2>¡Feliz Cumpleaños<br>Hermosa Rous!</h2>
+  <p>Que todos tus deseos se hagan realidad, que seas feliz todos los días de tu vida, que seas mi amiga hasta la eternidad...<br><br>
+  Gracias por existir y gracias a la vida por permitirme estar este cumpleaños junto a tí.</p>
+  <p class="corazones">🌷💌🐶💖</p>
+  <p><b>Con cariño, Britt</b></p>
+</div>
+
+<button id="boton" onclick="abrir()">TOCA AQUÍ 👇</button>
+
+<script>
+let ya=false;
+function abrir(){
+  if(ya) return; ya=true;
+  document.getElementById('boton').style.display='none';
+  document.getElementById('pajaroWrap').style.top='38%';
+  setTimeout(()=>{
+    document.getElementById('pajaroWrap').style.opacity='0';
+    document.getElementById('snoopy').classList.add('caer');
+  },900);
+  setTimeout(()=>{
+    document.getElementById('cartaGrande').classList.add('mostrar');
+  },2200);
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+</body>
+</html>
