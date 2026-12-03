@@ -1,0 +1,26 @@
+{
+  "name": "Para Mi Hermosa Rous",
+  "short_name": "Para Rous",
+  "description": "Una sorpresa para Rous 💌🌷",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#aee9ff",
+  "theme_color": "#ff5a8a",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.jpg",
+      "sizes": "192x192",
+      "type": "image/jpg",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpg",
+      "purpose": "any"
+    }
+  ]
+}
